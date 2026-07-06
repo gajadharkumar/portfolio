@@ -3,14 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio — Your Name</title>
+    <title>Portfolio — Gajadhar kumar</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header class="site-header">
         <div class="container header-inner">
-            <div class="logo">GAJADHAR<span>KUMAR</span></div>
-            <nav class="nav">
+            <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">GAJADHAR<span> KUMAR</span></div>
+            <nav class="nav" id="site-nav">
                 <a href="#about">About</a>
                 <a href="#projects">Projects</a>
                 <a href="#skills">Skills</a>
@@ -229,6 +234,29 @@
 
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
+
+        const navToggle = document.querySelector('.nav-toggle');
+        const nav = document.querySelector('.nav');
+
+        if (navToggle && nav) {
+            navToggle.addEventListener('click', () => {
+                const isOpen = nav.classList.toggle('active');
+                navToggle.classList.toggle('active', isOpen);
+                navToggle.setAttribute('aria-expanded', String(isOpen));
+                navToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+            });
+
+            document.querySelectorAll('.nav a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 640) {
+                        nav.classList.remove('active');
+                        navToggle.classList.remove('active');
+                        navToggle.setAttribute('aria-expanded', 'false');
+                        navToggle.setAttribute('aria-label', 'Open navigation');
+                    }
+                });
+            });
+        }
 
         const form = document.getElementById('contact-form');
         const status = document.getElementById('form-status');
